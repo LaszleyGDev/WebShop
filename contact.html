@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kapcsolat - WebDevShop</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            padding: 2rem 0;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .contact-section {
+            background: white;
+            margin: 2rem 0;
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: #667eea;
+            margin-right: 1rem;
+            width: 30px;
+        }
+
+        .contact-form {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="webshop.html" class="logo">
+                <i class="fas fa-code"></i> WebDevShop
+            </a>
+            <ul class="nav-links">
+                <li><a href="webshop.html#home">Főoldal</a></li>
+                <li><a href="webshop.html#products">Webshopok</a></li>
+                <li><a href="about.html">Rólunk</a></li>
+                <li><a href="contact.html">Kapcsolat</a></li>
+            </ul>
+            <div class="user-actions">
+                <button class="btn btn-secondary" onclick="openModal('loginModal')">Bejelentkezés</button>
+                <button class="btn btn-primary" onclick="openModal('registerModal')">Regisztráció</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Kapcsolat</h1>
+                <p>Kérdése van? Írjon nekünk bátran!</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h3>Kapcsolat Információk</h3>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong><br>
+                                info@webdevshop.hu
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Telefon</strong><br>
+                                +36 1 234 5678
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Cím</strong><br>
+                                1051 Budapest<br>
+                                Váci utca 1.
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Nyitvatartás</strong><br>
+                                H-P: 9:00-18:00<br>
+                                Szo: 10:00-14:00
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fas fa-headset"></i>
+                            <div>
+                                <strong>Ügyfélszolgálat</strong><br>
+                                24/7 online chat<br>
+                                Válaszidő: 2 óra
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form">
+                        <h3 style="color: #667eea; margin-bottom: 1.5rem;">Írjon nekünk!</h3>
+                        
+                        <div class="success-message" id="successMessage">
+                            <i class="fas fa-check-circle"></i> Köszönjük üzenetét! Hamarosan válaszolunk.
+                        </div>
+
+                        <div class="error-message" id="errorMessage">
+                            <i class="fas fa-exclamation-circle"></i> Hiba történt az üzenet küldése során. Kérjük, próbálja újra.
+                        </div>
+
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="contactEmail">Email cím <span style="color: red;">*</span></label>
+                                <input type="email" id="contactEmail" required placeholder="pelda@email.hu">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactSubject">Tárgy</label>
+                                <input type="text" id="contactSubject" placeholder="Üzenet tárgya">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactMessage">Üzenet <span style="color: red;">*</span></label>
+                                <textarea id="contactMessage" required placeholder="Írja le, hogy miben segíthetünk..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                                <i class="fas fa-paper-plane"></i> Üzenet Küldése
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal" style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); backdrop-filter: blur(5px);">
+        <div class="modal-content" style="background-color: white; margin: 5% auto; padding: 2rem; border-radius: 15px; width: 90%; max-width: 500px; position: relative; animation: modalSlideIn 0.3s ease-out;">
+            <span class="close" onclick="closeModal('loginModal')" style="position: absolute; right: 1rem; top: 1rem; font-size: 2rem; cursor: pointer; color: #aaa;">&times;</span>
+            <h2>Bejelentkezés</h2>
+            <form onsubmit="login(event)">
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Jelszó:</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Bejelentkezés</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                Nincs fiókja? <a href="#" onclick="closeModal('loginModal'); openModal('registerModal')">Regisztráljon itt!</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal" style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); backdrop-filter: blur(5px);">
+        <div class="modal-content" style="background-color: white; margin: 5% auto; padding: 2rem; border-radius: 15px; width: 90%; max-width: 500px; position: relative; animation: modalSlideIn 0.3s ease-out;">
+            <span class="close" onclick="closeModal('registerModal')" style="position: absolute; right: 1rem; top: 1rem; font-size: 2rem; cursor: pointer; color: #aaa;">&times;</span>
+            <h2>Regisztráció</h2>
+            <form onsubmit="register(event)">
+                <div class="form-group">
+                    <label>Teljes név:</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Jelszó:</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label>Jelszó megerősítése:</label>
+                    <input type="password" id="registerConfirmPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Regisztráció</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                Már van fiókja? <a href="#" onclick="closeModal('registerModal'); openModal('loginModal')">Jelentkezzen be!</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let users = [];
+        let contactMessages = [];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            checkLoginStatus();
+        });
+
+        // Data management
+        function loadData() {
+            const savedUsers = localStorage.getItem('webshopUsers');
+            const savedContactMessages = localStorage.getItem('webshopContactMessages');
+
+            if (savedUsers) users = JSON.parse(savedUsers);
+            if (savedContactMessages) contactMessages = JSON.parse(savedContactMessages);
+
+            // Create default admin user if none exists
+            if (users.length === 0) {
+                const adminUser = {
+                    id: 1,
+                    name: 'Admin',
+                    email: 'admin@webdevshop.hu',
+                    password: 'admin123',
+                    isAdmin: true,
+                    registrationDate: new Date().toISOString()
+                };
+                users.push(adminUser);
+                saveData();
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('webshopUsers', JSON.stringify(users));
+            localStorage.setItem('webshopContactMessages', JSON.stringify(contactMessages));
+        }
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Authentication
+        function register(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert('A jelszavak nem egyeznek!');
+                return;
+            }
+
+            if (users.find(user => user.email === email)) {
+                alert('Ez az email cím már regisztrálva van!');
+                return;
+            }
+
+            const newUser = {
+                id: users.length + 1,
+                name: name,
+                email: email,
+                password: password,
+                isAdmin: false,
+                registrationDate: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            saveData();
+            
+            alert('Sikeres regisztráció! Most már bejelentkezhet.');
+            closeModal('registerModal');
+        }
+
+        function login(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                saveData();
+                
+                updateUI();
+                closeModal('loginModal');
+                alert('Sikeres bejelentkezés!');
+            } else {
+                alert('Hibás email vagy jelszó!');
+            }
+        }
+
+        function checkLoginStatus() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUI();
+            }
+        }
+
+        // UI Updates
+        function updateUI() {
+            const loginBtn = document.querySelector('.user-actions .btn-secondary');
+            const registerBtn = document.querySelector('.user-actions .btn-primary');
+
+            if (currentUser) {
+                loginBtn.style.display = 'none';
+                registerBtn.style.display = 'none';
+                
+                // Pre-fill contact form with user data
+                document.getElementById('contactEmail').value = currentUser.email;
+                
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            } else {
+                loginBtn.style.display = 'inline-block';
+                registerBtn.style.display = 'inline-block';
+                localStorage.removeItem('currentUser');
+            }
+        }
+
+        // Contact form handling
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('contactEmail').value;
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value;
+
+            const contactMessage = {
+                id: contactMessages.length + 1,
+                email: email,
+                subject: subject || 'Kapcsolat űrlap',
+                message: message,
+                date: new Date().toISOString(),
+                userId: currentUser ? currentUser.id : null,
+                userName: currentUser ? currentUser.name : null,
+                status: 'new'
+            };
+
+            contactMessages.push(contactMessage);
+            saveData();
+
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+            document.getElementById('errorMessage').style.display = 'none';
+
+            // Clear form
+            document.getElementById('contactForm').reset();
+            if (currentUser) {
+                document.getElementById('contactEmail').value = currentUser.email;
+            }
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+        });
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

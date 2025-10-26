@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rólunk - WebDevShop</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            padding: 2rem 0;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .section {
+            background: white;
+            margin: 2rem 0;
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .member-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .member-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-role {
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .member-bio {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .skill-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .skill-list {
+            list-style: none;
+            color: #666;
+        }
+
+        .skill-list li {
+            padding: 0.3rem 0;
+        }
+
+        .skill-list li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border-left: 5px solid #667eea;
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .value-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .value-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="webshop.html" class="logo">
+                <i class="fas fa-code"></i> WebDevShop
+            </a>
+            <ul class="nav-links">
+                <li><a href="webshop.html#home">Főoldal</a></li>
+                <li><a href="webshop.html#products">Webshopok</a></li>
+                <li><a href="about.html">Rólunk</a></li>
+                <li><a href="contact.html">Kapcsolat</a></li>
+            </ul>
+            <div class="user-actions">
+                <button class="btn btn-secondary" onclick="openModal('loginModal')">Bejelentkezés</button>
+                <button class="btn btn-primary" onclick="openModal('registerModal')">Regisztráció</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1>Rólunk</h1>
+                <p>Ismerje meg a WebDevShop fiatalos csapatát és szakértelmét!</p>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Csapatunk</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3 class="member-name">Kovács Péter</h3>
+                        <p class="member-role">CEO & Lead Developer</p>
+                        <p class="member-bio">5 éves tapasztalat a web fejlesztésben. Specializálódott a modern JavaScript frameworkökben és a felhő alapú megoldásokban. Vezeti a csapatot és felelős a stratégiai döntésekért.</p>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="member-name">Nagy Anna</h3>
+                        <p class="member-role">Frontend Developer</p>
+                        <p class="member-bio">Kreatív frontend fejlesztő, aki a felhasználói élményt helyezi a középpontba. Szakértő a React, Vue.js és modern CSS technológiákban. Minden projektben a legjobb UX-et biztosítja.</p>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h3 class="member-name">Szabó Gábor</h3>
+                        <p class="member-role">Backend Developer</p>
+                        <p class="member-bio">Backend specialist, aki a Node.js, Python és PHP világában mozog otthonosan. Felelős a szerver oldali logikáért, adatbázis optimalizálásért és API fejlesztésért.</p>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="member-name">Tóth Eszter</h3>
+                        <p class="member-role">UI/UX Designer</p>
+                        <p class="member-bio">Kreatív designer, aki a vizuális identitást és felhasználói élményt tervezi. Szakértő a Figma, Adobe Creative Suite és modern design trendekben. Minden projekt egyedi és vonzó megjelenést kap tőle.</p>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3 class="member-name">Varga Márk</h3>
+                        <p class="member-role">Mobile Developer</p>
+                        <p class="member-bio">Mobil alkalmazás specialist, aki React Native és Flutter technológiákban dolgozik. Biztosítja, hogy minden webshop tökéletesen működjön mobil eszközökön is.</p>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-photo">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="member-name">Kiss Dávid</h3>
+                        <p class="member-role">DevOps Engineer</p>
+                        <p class="member-bio">Infrastruktúra és biztonsági specialist. Felelős a szerverek üzemeltetéséért, biztonsági auditokért és a folyamatos integrációért. Biztosítja a webshopok megbízható működését.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Szakértelmünk</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <div class="skill-icon">
+                            <i class="fab fa-js-square"></i>
+                        </div>
+                        <h3 class="skill-title">Frontend Technológia</h3>
+                        <ul class="skill-list">
+                            <li>React.js & Next.js</li>
+                            <li>Vue.js & Nuxt.js</li>
+                            <li>Angular</li>
+                            <li>TypeScript</li>
+                            <li>Modern CSS & SCSS</li>
+                            <li>Tailwind CSS</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="skill-title">Backend Technológia</h3>
+                        <ul class="skill-list">
+                            <li>Node.js & Express</li>
+                            <li>Python & Django</li>
+                            <li>PHP & Laravel</li>
+                            <li>MySQL & PostgreSQL</li>
+                            <li>MongoDB</li>
+                            <li>RESTful API</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3 class="skill-title">E-commerce Megoldások</h3>
+                        <ul class="skill-list">
+                            <li>WooCommerce</li>
+                            <li>Shopify API</li>
+                            <li>Magento</li>
+                            <li>Egyedi webshop fejlesztés</li>
+                            <li>Fizetési integrációk</li>
+                            <li>Készletkezelés</li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="skill-icon">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <h3 class="skill-title">Felhő & DevOps</h3>
+                        <ul class="skill-list">
+                            <li>AWS & Azure</li>
+                            <li>Docker & Kubernetes</li>
+                            <li>CI/CD Pipeline</li>
+                            <li>SSL & Biztonság</li>
+                            <li>CDN & Optimalizálás</li>
+                            <li>Monitoring & Logging</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Eredményeink</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Elkészült Webshop</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Ügyfél Elégedettség</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Támogatás</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3 év</div>
+                        <div class="stat-label">Tapasztalat</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Values Section -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Értékeink</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3 class="value-title">Innováció</h3>
+                        <p class="value-description">Mindig a legújabb technológiákat használjuk és folyamatosan tanulunk. Célunk, hogy minden projektben a legmodernebb megoldásokat alkalmazzuk.</p>
+                    </div>
+
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="value-title">Csapatmunka</h3>
+                        <p class="value-description">Fiatalos, dinamikus csapatunkban mindenki hozzájárul a projektek sikeréhez. Együttműködésünk és kommunikációnk a kulcs a minőségi munkához.</p>
+                    </div>
+
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="value-title">Szenvedély</h3>
+                        <p class="value-description">Szeretjük amit csinálunk! Minden projektben a maximumot adjuk és büszkék vagyunk a munkánkra. Ez tükröződik az eredményekben is.</p>
+                    </div>
+
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="value-title">Gyorsaság</h3>
+                        <p class="value-description">Hatékony munkafolyamatainkkal gyorsan és minőségi eredményeket szállítunk. Az ügyfelek igényeit gyorsan megértjük és reagálunk rájuk.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal" style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); backdrop-filter: blur(5px);">
+        <div class="modal-content" style="background-color: white; margin: 5% auto; padding: 2rem; border-radius: 15px; width: 90%; max-width: 500px; position: relative; animation: modalSlideIn 0.3s ease-out;">
+            <span class="close" onclick="closeModal('loginModal')" style="position: absolute; right: 1rem; top: 1rem; font-size: 2rem; cursor: pointer; color: #aaa;">&times;</span>
+            <h2>Bejelentkezés</h2>
+            <form onsubmit="login(event)">
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Jelszó:</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Bejelentkezés</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                Nincs fiókja? <a href="#" onclick="closeModal('loginModal'); openModal('registerModal')">Regisztráljon itt!</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal" style="display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); backdrop-filter: blur(5px);">
+        <div class="modal-content" style="background-color: white; margin: 5% auto; padding: 2rem; border-radius: 15px; width: 90%; max-width: 500px; position: relative; animation: modalSlideIn 0.3s ease-out;">
+            <span class="close" onclick="closeModal('registerModal')" style="position: absolute; right: 1rem; top: 1rem; font-size: 2rem; cursor: pointer; color: #aaa;">&times;</span>
+            <h2>Regisztráció</h2>
+            <form onsubmit="register(event)">
+                <div class="form-group">
+                    <label>Teljes név:</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Jelszó:</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label>Jelszó megerősítése:</label>
+                    <input type="password" id="registerConfirmPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Regisztráció</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                Már van fiókja? <a href="#" onclick="closeModal('registerModal'); openModal('loginModal')">Jelentkezzen be!</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let users = [];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            checkLoginStatus();
+        });
+
+        // Data management
+        function loadData() {
+            const savedUsers = localStorage.getItem('webshopUsers');
+
+            if (savedUsers) users = JSON.parse(savedUsers);
+
+            // Create default admin user if none exists
+            if (users.length === 0) {
+                const adminUser = {
+                    id: 1,
+                    name: 'Admin',
+                    email: 'admin@webdevshop.hu',
+                    password: 'admin123',
+                    isAdmin: true,
+                    registrationDate: new Date().toISOString()
+                };
+                users.push(adminUser);
+                saveData();
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('webshopUsers', JSON.stringify(users));
+        }
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Authentication
+        function register(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert('A jelszavak nem egyeznek!');
+                return;
+            }
+
+            if (users.find(user => user.email === email)) {
+                alert('Ez az email cím már regisztrálva van!');
+                return;
+            }
+
+            const newUser = {
+                id: users.length + 1,
+                name: name,
+                email: email,
+                password: password,
+                isAdmin: false,
+                registrationDate: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            saveData();
+            
+            alert('Sikeres regisztráció! Most már bejelentkezhet.');
+            closeModal('registerModal');
+        }
+
+        function login(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                saveData();
+                
+                updateUI();
+                closeModal('loginModal');
+                alert('Sikeres bejelentkezés!');
+            } else {
+                alert('Hibás email vagy jelszó!');
+            }
+        }
+
+        function checkLoginStatus() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUI();
+            }
+        }
+
+        // UI Updates
+        function updateUI() {
+            const loginBtn = document.querySelector('.user-actions .btn-secondary');
+            const registerBtn = document.querySelector('.user-actions .btn-primary');
+
+            if (currentUser) {
+                loginBtn.style.display = 'none';
+                registerBtn.style.display = 'none';
+                
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            } else {
+                loginBtn.style.display = 'inline-block';
+                registerBtn.style.display = 'inline-block';
+                localStorage.removeItem('currentUser');
+            }
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

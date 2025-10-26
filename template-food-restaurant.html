@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food & Restaurant Template - WebDevShop</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff8f0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #e67e22;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e67e22;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #e67e22;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #d35400;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #e67e22;
+            border: 2px solid #e67e22;
+        }
+
+        .btn-secondary:hover {
+            background: #e67e22;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="3" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="80" r="2.5" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Menu Categories */
+        .menu-categories {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #e67e22;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: #fff8f0;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: #e67e22;
+        }
+
+        .category-icon {
+            font-size: 4rem;
+            color: #e67e22;
+            margin-bottom: 1rem;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .category-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .category-count {
+            color: #e67e22;
+            font-weight: bold;
+        }
+
+        /* Menu Items */
+        .menu-section {
+            padding: 4rem 0;
+            background: #fff8f0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .menu-item-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .menu-item-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e67e22;
+        }
+
+        .menu-item-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .menu-item-ingredients {
+            background: #fff8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .ingredients-title {
+            font-weight: bold;
+            color: #e67e22;
+            margin-bottom: 0.5rem;
+        }
+
+        .ingredients-list {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .allergens {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .allergen-badge {
+            background: #e74c3c;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        .menu-item-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            flex: 1;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #e67e22;
+            border: 2px solid #e67e22;
+        }
+
+        .btn-outline:hover {
+            background: #e67e22;
+            color: white;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: #e67e22;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .about-image {
+            background: linear-gradient(45deg, #f39c12, #e67e22);
+            height: 300px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #e67e22;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #bdc3c7;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        /* Back Button */
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #e67e22;
+            color: white;
+            padding: 1rem;
+            border-radius: 50%;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            z-index: 1001;
+        }
+
+        .back-button:hover {
+            background: #d35400;
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="webshop.html" class="back-button" title="Vissza a főoldalra">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-utensils"></i> FoodHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Főoldal</a></li>
+                <li><a href="#menu">Menü</a></li>
+                <li><a href="#about">Rólunk</a></li>
+                <li><a href="#contact">Kapcsolat</a></li>
+            </ul>
+            <div class="user-actions">
+                <button class="btn btn-secondary">Bejelentkezés</button>
+                <button class="btn btn-primary">Regisztráció</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>FoodHub</h1>
+                <p>Friss, finom ételek házhoz szállítással</p>
+                <button class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;">
+                    Rendelés Most
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Categories -->
+    <section class="menu-categories" id="menu">
+        <div class="container">
+            <h2 class="section-title">Menü Kategóriák</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-hamburger"></i>
+                    </div>
+                    <h3 class="category-title">Főételek</h3>
+                    <p class="category-description">Laktató és finom főételek</p>
+                    <p class="category-count">25+ étel</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-pizza-slice"></i>
+                    </div>
+                    <h3 class="category-title">Pizza</h3>
+                    <p class="category-description">Friss tésztás pizzák</p>
+                    <p class="category-count">15+ pizza</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-ice-cream"></i>
+                    </div>
+                    <h3 class="category-title">Desszertek</h3>
+                    <p class="category-description">Édes finomságok</p>
+                    <p class="category-count">20+ desszert</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-coffee"></i>
+                    </div>
+                    <h3 class="category-title">Italok</h3>
+                    <p class="category-description">Friss italok és kávék</p>
+                    <p class="category-count">30+ ital</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Items -->
+    <section class="menu-section">
+        <div class="container">
+            <h2 class="section-title">Népszerű Ételek</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-title">Grillezett Csirke</h3>
+                        <div class="menu-item-price">2,800 Ft</div>
+                    </div>
+                    <p class="menu-item-description">Friss grillezett csirkemell fűszerekkel és zöldségekkel</p>
+                    <div class="menu-item-ingredients">
+                        <div class="ingredients-title">Összetevők:</div>
+                        <div class="ingredients-list">Csirkemell, olívaolaj, fokhagyma, rozmaring, paprika, hagyma</div>
+                    </div>
+                    <div class="allergens">
+                        <span class="allergen-badge">Glutén</span>
+                    </div>
+                    <div class="menu-item-actions">
+                        <button class="btn btn-outline btn-small">Részletek</button>
+                        <button class="btn btn-primary btn-small">Kosárba</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-title">Margherita Pizza</h3>
+                        <div class="menu-item-price">2,200 Ft</div>
+                    </div>
+                    <p class="menu-item-description">Klasszikus pizza friss mozzarellával és bazsalikommal</p>
+                    <div class="menu-item-ingredients">
+                        <div class="ingredients-title">Összetevők:</div>
+                        <div class="ingredients-list">Pizza tészta, paradicsom szósz, mozzarella, bazsalikom, olívaolaj</div>
+                    </div>
+                    <div class="allergens">
+                        <span class="allergen-badge">Glutén</span>
+                        <span class="allergen-badge">Tejtermék</span>
+                    </div>
+                    <div class="menu-item-actions">
+                        <button class="btn btn-outline btn-small">Részletek</button>
+                        <button class="btn btn-primary btn-small">Kosárba</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-title">Tiramisu</h3>
+                        <div class="menu-item-price">1,500 Ft</div>
+                    </div>
+                    <p class="menu-item-description">Olasz klasszikus desszert mascarpone krémmel</p>
+                    <div class="menu-item-ingredients">
+                        <div class="ingredients-title">Összetevők:</div>
+                        <div class="ingredients-list">Mascarpone, kávé, rum, tojás, cukor, kakaópor</div>
+                    </div>
+                    <div class="allergens">
+                        <span class="allergen-badge">Tejtermék</span>
+                        <span class="allergen-badge">Tojás</span>
+                    </div>
+                    <div class="menu-item-actions">
+                        <button class="btn btn-outline btn-small">Részletek</button>
+                        <button class="btn btn-primary btn-small">Kosárba</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <h3 class="menu-item-title">Friss Gyümölcslé</h3>
+                        <div class="menu-item-price">800 Ft</div>
+                    </div>
+                    <p class="menu-item-description">Friss gyümölcsökből készült természetes gyümölcslé</p>
+                    <div class="menu-item-ingredients">
+                        <div class="ingredients-title">Összetevők:</div>
+                        <div class="ingredients-list">Friss gyümölcsök, víz, természetes cukor</div>
+                    </div>
+                    <div class="menu-item-actions">
+                        <button class="btn btn-outline btn-small">Részletek</button>
+                        <button class="btn btn-primary btn-small">Kosárba</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Rólunk</h2>
+                    <p>FoodHub 2015 óta szolgálja ki ügyfeleit a legjobb minőségű ételekkel. Csapatunk minden nap friss alapanyagokból készíti el ételeinket.</p>
+                    <p>Házhoz szállítási szolgáltatásunk 30 km-es körzetben elérhető, és minden rendelést 45 percen belül kiszállítunk.</p>
+                    <p>Minőségi garanciánk és ügyfélközpontú hozzáállásunk tesz minket a város legkedveltebb éttermévé.</p>
+                </div>
+                <div class="about-image">
+                    <i class="fas fa-utensils"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Kapcsolat</h3>
+                    <p><i class="fas fa-phone"></i> +36 1 234 5678</p>
+                    <p><i class="fas fa-envelope"></i> info@foodhub.hu</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 1051 Budapest, Váci utca 1.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Nyitvatartás</h3>
+                    <p>Hétfő - Péntek: 10:00 - 22:00</p>
+                    <p>Szombat: 11:00 - 23:00</p>
+                    <p>Vasárnap: 12:00 - 21:00</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Követés</h3>
+                    <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+                    <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                    <a href="#"><i class="fab fa-tripadvisor"></i> TripAdvisor</a>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #34495e; padding-top: 2rem; color: #bdc3c7; text-align: center;">
+                <p>&copy; 2024 FoodHub. Minden jog fenntartva.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

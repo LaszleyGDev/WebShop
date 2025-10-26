@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports & Fitness Template - WebDevShop</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6b35;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e55a2b;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #ff6b35;
+            border: 2px solid #ff6b35;
+        }
+
+        .btn-secondary:hover {
+            background: #ff6b35;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="10" y="10" width="4" height="4" fill="rgba(255,255,255,0.1)"/><rect x="30" y="20" width="3" height="3" fill="rgba(255,255,255,0.1)"/><rect x="70" y="15" width="2" height="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #ff6b35;
+            font-weight: 700;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: #f5f5f5;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff6b35;
+        }
+
+        .category-icon {
+            font-size: 4rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .category-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .category-count {
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 4rem 0;
+            background: #f5f5f5;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #333;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .product-specs {
+            background: #f5f5f5;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .spec-label {
+            color: #666;
+        }
+
+        .spec-value {
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            flex: 1;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #ff6b35;
+            border: 2px solid #ff6b35;
+        }
+
+        .btn-outline:hover {
+            background: #ff6b35;
+            color: white;
+        }
+
+        /* Workout Section */
+        .workout-section {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .workout-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .workout-card {
+            background: #f5f5f5;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border-left: 5px solid #ff6b35;
+        }
+
+        .workout-icon {
+            font-size: 3rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+
+        .workout-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .workout-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .workout-duration {
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            padding: 4rem 0;
+            text-align: center;
+            color: white;
+        }
+
+        .newsletter-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .newsletter-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            gap: 1rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #ff6b35;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        /* Back Button */
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #ff6b35;
+            color: white;
+            padding: 1rem;
+            border-radius: 50%;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            z-index: 1001;
+        }
+
+        .back-button:hover {
+            background: #e55a2b;
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="webshop.html" class="back-button" title="Vissza a főoldalra">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-dumbbell"></i> FitHub
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Főoldal</a></li>
+                <li><a href="#categories">Kategóriák</a></li>
+                <li><a href="#products">Termékek</a></li>
+                <li><a href="#workouts">Edzések</a></li>
+                <li><a href="#contact">Kapcsolat</a></li>
+            </ul>
+            <div class="user-actions">
+                <button class="btn btn-secondary">Bejelentkezés</button>
+                <button class="btn btn-primary">Regisztráció</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>FitHub</h1>
+                <p>Sportfelszerelések és fitness termékek a legjobb teljesítményért</p>
+                <button class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;">
+                    Termékek Megtekintése
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <h2 class="section-title">Kategóriák</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3 class="category-title">Súlyzós Edzés</h3>
+                    <p class="category-description">Súlyzók és erősítő eszközök</p>
+                    <p class="category-count">80+ termék</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3 class="category-title">Futás</h3>
+                    <p class="category-description">Futócipők és futófelszerelések</p>
+                    <p class="category-count">60+ termék</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-bicycle"></i>
+                    </div>
+                    <h3 class="category-title">Kerékpározás</h3>
+                    <p class="category-description">Kerékpárok és kiegészítők</p>
+                    <p class="category-count">40+ termék</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-swimmer"></i>
+                    </div>
+                    <h3 class="category-title">Úszás</h3>
+                    <p class="category-description">Úszófelszerelések és kiegészítők</p>
+                    <p class="category-count">35+ termék</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <h2 class="section-title">Népszerű Termékek</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-dumbbell"></i>
+                        <div class="product-badge">Bestseller</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Adjustable Dumbbells</h3>
+                        <p class="product-description">Beállítható súlyzók 5-50 kg között</p>
+                        <div class="product-specs">
+                            <div class="spec-item">
+                                <span class="spec-label">Súlytartomány:</span>
+                                <span class="spec-value">5-50 kg</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Anyag:</span>
+                                <span class="spec-value">Rozsdamentes acél</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Garancia:</span>
+                                <span class="spec-value">2 év</span>
+                            </div>
+                        </div>
+                        <div class="product-price">85,000 Ft</div>
+                        <div class="product-actions">
+                            <button class="btn btn-outline btn-small">Részletek</button>
+                            <button class="btn btn-primary btn-small">Kosárba</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(45deg, #ff9a9e, #fecfef);">
+                        <i class="fas fa-running"></i>
+                        <div class="product-badge">Új</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Running Shoes Pro</h3>
+                        <p class="product-description">Professzionális futócipő nagy teljesítményhez</p>
+                        <div class="product-specs">
+                            <div class="spec-item">
+                                <span class="spec-label">Méret:</span>
+                                <span class="spec-value">36-46</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Súly:</span>
+                                <span class="spec-value">280g</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Anyag:</span>
+                                <span class="spec-value">Mesh + Boost</span>
+                            </div>
+                        </div>
+                        <div class="product-price">45,000 Ft</div>
+                        <div class="product-actions">
+                            <button class="btn btn-outline btn-small">Részletek</button>
+                            <button class="btn btn-primary btn-small">Kosárba</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(45deg, #a8edea, #fed6e3);">
+                        <i class="fas fa-bicycle"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Mountain Bike</h3>
+                        <p class="product-description">Terepre alkalmas hegyi kerékpár</p>
+                        <div class="product-specs">
+                            <div class="spec-item">
+                                <span class="spec-label">Kerék méret:</span>
+                                <span class="spec-value">27.5"</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Sebesség:</span>
+                                <span class="spec-value">21 sebesség</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Fék:</span>
+                                <span class="spec-value">Hydraulikus</span>
+                            </div>
+                        </div>
+                        <div class="product-price">180,000 Ft</div>
+                        <div class="product-actions">
+                            <button class="btn btn-outline btn-small">Részletek</button>
+                            <button class="btn btn-primary btn-small">Kosárba</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background: linear-gradient(45deg, #ffecd2, #fcb69f);">
+                        <i class="fas fa-swimmer"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Swimming Goggles</h3>
+                        <p class="product-description">Anti-fog úszószemüveg</p>
+                        <div class="product-specs">
+                            <div class="spec-item">
+                                <span class="spec-label">Lencse:</span>
+                                <span class="spec-value">UV védelem</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Szín:</span>
+                                <span class="spec-value">Tükrözött</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Anyag:</span>
+                                <span class="spec-value">Szilikon</span>
+                            </div>
+                        </div>
+                        <div class="product-price">8,500 Ft</div>
+                        <div class="product-actions">
+                            <button class="btn btn-outline btn-small">Részletek</button>
+                            <button class="btn btn-primary btn-small">Kosárba</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workout Section -->
+    <section class="workout-section" id="workouts">
+        <div class="container">
+            <h2 class="section-title">Edzés Tippek</h2>
+            <div class="workout-grid">
+                <div class="workout-card">
+                    <div class="workout-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3 class="workout-title">HIIT Edzés</h3>
+                    <p class="workout-description">Magas intenzitású intervallum edzés a maximális kalóriáégésért és kardio állóképesség javításához.</p>
+                    <p class="workout-duration">20-30 perc</p>
+                </div>
+
+                <div class="workout-card">
+                    <div class="workout-icon">
+                        <i class="fas fa-weight-hanging"></i>
+                    </div>
+                    <h3 class="workout-title">Erősítő Edzés</h3>
+                    <p class="workout-description">Súlyzós edzés az izomtömeg növeléséhez és az erő fejlesztéséhez. Teljes testet lefedő gyakorlatok.</p>
+                    <p class="workout-duration">45-60 perc</p>
+                </div>
+
+                <div class="workout-card">
+                    <div class="workout-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="workout-title">Kardio Edzés</h3>
+                    <p class="workout-description">Folyamatos kardio edzés a szív-érrendszer erősítéséhez és a kitartás fejlesztéséhez.</p>
+                    <p class="workout-duration">30-45 perc</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Iratkozzon fel hírlevelünkre</h2>
+                <p>Legyen az első, aki értesül az új termékekről és edzés tippekről</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Email címe">
+                    <button type="submit" class="btn btn-primary">Feliratkozás</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Kapcsolat</h3>
+                    <p><i class="fas fa-phone"></i> +36 1 234 5678</p>
+                    <p><i class="fas fa-envelope"></i> info@fithub.hu</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 1051 Budapest, Váci utca 1.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Információk</h3>
+                    <a href="#">Mérettáblázat</a>
+                    <a href="#">Edzés tippek</a>
+                    <a href="#">Szállítási információk</a>
+                    <a href="#">Adatvédelmi szabályzat</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Követés</h3>
+                    <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+                    <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                    <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+                    <a href="#"><i class="fab fa-tiktok"></i> TikTok</a>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #555; padding-top: 2rem; color: #ccc; text-align: center;">
+                <p>&copy; 2024 FitHub. Minden jog fenntartva.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

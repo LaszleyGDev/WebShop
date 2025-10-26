@@ -1,0 +1,2598 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebDevShop - Webshop Fejlesztés</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            padding: 2rem 0;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Products Section */
+        .products-section {
+            background: white;
+            margin: 2rem 0;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e9ecef;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-features li {
+            padding: 0.3rem 0;
+            color: #555;
+        }
+
+        .product-features li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e9ecef;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            background: white;
+            margin: 2rem 0;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .dashboard-title {
+            font-size: 2rem;
+            color: #333;
+        }
+
+        .dashboard-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: #f8f9fa;
+            color: #666;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            opacity: 0.9;
+        }
+
+        .order-item, .user-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .order-header, .user-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-id, .user-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .order-date, .user-email {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .order-total, .user-status {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        /* Chat Styles */
+        .chat-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 1500;
+        }
+
+        .chat-header {
+            background: #667eea;
+            color: white;
+            padding: 1rem;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            max-height: 350px;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+
+        .message.user {
+            background: #e3f2fd;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .message.admin {
+            background: #f3e5f5;
+        }
+
+        .chat-input {
+            padding: 1rem;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .chat-input input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #e9ecef;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .chat-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .chat-toggle:hover {
+            background: #5a6fd8;
+            transform: scale(1.1);
+        }
+
+        /* Mobile Navigation */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #333;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-nav {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+        }
+
+        .mobile-nav.active {
+            display: block;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            padding: 1rem 0;
+        }
+
+        .mobile-nav-links li {
+            margin: 0;
+        }
+
+        .mobile-nav-links a {
+            display: block;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.3s;
+        }
+
+        .mobile-nav-links a:hover {
+            background-color: #f8f9fa;
+            color: #667eea;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            /* Navigation */
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .user-actions {
+                gap: 0.5rem;
+            }
+
+            .user-actions .btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            /* Hero Section */
+            .hero {
+                padding: 2rem 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+                line-height: 1.2;
+            }
+
+            .hero p {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero .btn {
+                font-size: 1rem;
+                padding: 0.8rem 1.5rem;
+            }
+
+            /* Products Section */
+            .products-section {
+                margin: 1rem 0;
+                padding: 1.5rem;
+                border-radius: 10px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .product-card {
+                padding: 1.2rem;
+            }
+
+            .product-icon {
+                font-size: 2.5rem;
+            }
+
+            .product-title {
+                font-size: 1.2rem;
+            }
+
+            .product-price {
+                font-size: 1.3rem;
+            }
+
+            /* Templates Section */
+            .templates-section {
+                margin: 1rem 0;
+                padding: 1.5rem;
+                border-radius: 10px;
+            }
+
+            .templates-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .template-card {
+                border-radius: 10px;
+            }
+
+            .template-preview {
+                height: 150px;
+                font-size: 2.5rem;
+            }
+
+            .template-info {
+                padding: 1.2rem;
+            }
+
+            .template-title {
+                font-size: 1.2rem;
+            }
+
+            .template-actions {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .template-actions .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            /* Dashboard */
+            .dashboard {
+                margin: 1rem 0;
+                padding: 1.5rem;
+                border-radius: 10px;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .dashboard-title {
+                font-size: 1.5rem;
+            }
+
+            .dashboard-tabs {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .tab-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .stat-card {
+                padding: 1.2rem;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+
+            /* Modals */
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+                padding: 1.5rem;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                padding: 0.7rem;
+                font-size: 16px; /* Prevents zoom on iOS */
+            }
+
+            /* Chat */
+            .chat-container {
+                width: 95%;
+                height: 80vh;
+                right: 2.5%;
+                bottom: 10px;
+            }
+
+            .chat-toggle {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+                bottom: 10px;
+                right: 10px;
+            }
+
+            .chat-messages {
+                max-height: 60vh;
+            }
+
+            .message {
+                max-width: 90%;
+                font-size: 0.9rem;
+            }
+
+            /* Order Items */
+            .order-item,
+            .user-item {
+                padding: 0.8rem;
+            }
+
+            .order-header,
+            .user-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            /* User Management */
+            .user-management {
+                grid-template-columns: 1fr;
+            }
+
+            .user-actions-admin {
+                flex-wrap: wrap;
+            }
+
+            /* Chat Admin */
+            .chat-admin-controls {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: stretch;
+            }
+
+            .chat-filter {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .chat-stats {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .chat-list {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-session-card {
+                padding: 0.8rem;
+            }
+
+            .chat-session-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .chat-modal {
+                width: 95%;
+                height: 85vh;
+            }
+
+            .chat-detail-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .chat-status-controls {
+                flex-wrap: wrap;
+            }
+
+            .chat-detail-input {
+                flex-direction: column;
+            }
+
+            .chat-detail-input button {
+                width: 100%;
+            }
+        }
+
+        /* Small Mobile Devices */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .products-section,
+            .templates-section,
+            .dashboard {
+                padding: 1rem;
+            }
+
+            .product-card,
+            .template-info {
+                padding: 1rem;
+            }
+
+            .modal-content {
+                width: 98%;
+                margin: 5% auto;
+                padding: 1rem;
+            }
+
+            .chat-container {
+                width: 98%;
+                right: 1%;
+            }
+
+            .user-actions .btn {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.8rem;
+            }
+
+            .dashboard-tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Touch-friendly improvements */
+        @media (hover: none) and (pointer: coarse) {
+            .btn {
+                min-height: 44px;
+                min-width: 44px;
+            }
+
+            .nav-links a,
+            .mobile-nav-links a {
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+            }
+
+            .chat-toggle {
+                min-width: 50px;
+                min-height: 50px;
+            }
+
+            .close {
+                min-width: 44px;
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .mobile-menu-toggle {
+                min-width: 44px;
+                min-height: 44px;
+            }
+        }
+
+        /* Mobile-specific optimizations */
+        @media (max-width: 768px) {
+            /* Prevent horizontal scroll */
+            body {
+                overflow-x: hidden;
+            }
+
+            /* Improve scrolling performance */
+            .chat-messages,
+            .chat-detail-messages {
+                -webkit-overflow-scrolling: touch;
+            }
+
+            /* Better focus states for mobile */
+            .btn:focus,
+            input:focus,
+            textarea:focus {
+                outline: 2px solid #667eea;
+                outline-offset: 2px;
+            }
+
+            /* Improve button spacing */
+            .template-actions,
+            .user-actions-admin {
+                gap: 0.8rem;
+            }
+
+            /* Better modal positioning */
+            .modal {
+                padding: 0;
+            }
+
+            .modal-content {
+                border-radius: 10px;
+                margin: 5% auto;
+            }
+
+            /* Improve form layout */
+            .form-group {
+                margin-bottom: 1.2rem;
+            }
+
+            .form-group label {
+                font-size: 0.95rem;
+                margin-bottom: 0.6rem;
+            }
+
+            /* Better text readability */
+            .product-description,
+            .template-description {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+
+            /* Improve icon sizes */
+            .product-icon {
+                margin-bottom: 1.2rem;
+            }
+
+            /* Better spacing for lists */
+            .product-features,
+            .template-features {
+                margin-bottom: 1.2rem;
+            }
+
+            .product-features li,
+            .template-features li {
+                padding: 0.4rem 0;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Landscape mobile orientation */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .hero {
+                padding: 1.5rem 0;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .modal-content {
+                margin: 2% auto;
+                max-height: 95vh;
+            }
+
+            .chat-container {
+                height: 70vh;
+            }
+        }
+
+        /* High DPI displays */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .logo,
+            .product-icon,
+            .template-preview i {
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+        }
+
+        /* Admin specific styles */
+        .admin-panel {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+        }
+
+        .admin-panel .btn-primary {
+            background: #ff6b6b;
+        }
+
+        .admin-panel .btn-primary:hover {
+            background: #ff5252;
+        }
+
+        .user-management {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .user-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+        .user-actions-admin {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-small {
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+
+        /* Admin Chat Styles */
+        .chat-admin-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .chat-filter {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chat-filter label {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .chat-filter select {
+            padding: 0.5rem;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            background: white;
+        }
+
+        .chat-stats {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .stat-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .stat-badge.pending {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .stat-badge.started {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .stat-badge.completed {
+            background: #28a745;
+            color: white;
+        }
+
+        .chat-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .chat-session-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .chat-session-card:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .chat-session-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .chat-user-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .chat-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .chat-status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .chat-status.started {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .chat-status.completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .chat-preview {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            max-height: 2.4rem;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .chat-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        .chat-message-count {
+            background: #667eea;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .chat-modal {
+            max-width: 600px;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .chat-status-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chat-status-controls select {
+            padding: 0.3rem;
+            border: 1px solid #e9ecef;
+            border-radius: 3px;
+        }
+
+        .chat-detail-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            max-height: 400px;
+        }
+
+        .chat-detail-message {
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+
+        .chat-detail-message.user {
+            background: #e3f2fd;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .chat-detail-message.admin {
+            background: #f3e5f5;
+        }
+
+        .chat-detail-message .message-sender {
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .chat-detail-message .message-time {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 0.3rem;
+        }
+
+        .chat-detail-input {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-detail-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #e9ecef;
+            border-radius: 20px;
+            outline: none;
+        }
+
+        .chat-detail-input input:focus {
+            border-color: #667eea;
+        }
+
+        .chat-detail-input button {
+            padding: 0.8rem 1.5rem;
+            border-radius: 20px;
+        }
+
+        .no-chats {
+            text-align: center;
+            color: #666;
+            padding: 2rem;
+            font-style: italic;
+        }
+
+        /* Templates Section */
+        .templates-section {
+            background: white;
+            margin: 2rem 0;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .template-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e9ecef;
+        }
+
+        .template-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .template-preview {
+            height: 200px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .template-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="rgba(255,255,255,0.1)"/><rect x="10" y="10" width="80" height="20" fill="rgba(255,255,255,0.2)"/><rect x="10" y="40" width="60" height="10" fill="rgba(255,255,255,0.2)"/><rect x="10" y="60" width="70" height="10" fill="rgba(255,255,255,0.2)"/><rect x="10" y="80" width="50" height="10" fill="rgba(255,255,255,0.2)"/></svg>') repeat;
+            opacity: 0.3;
+        }
+
+        .template-info {
+            padding: 1.5rem;
+        }
+
+        .template-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .template-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .template-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .template-features li {
+            padding: 0.3rem 0;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .template-features li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .template-packages {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .package-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .package-badge.basic {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .package-badge.premium {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .package-badge.enterprise {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .template-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Chat notification animations */
+        @keyframes newMessage {
+            0% { background-color: #e3f2fd; }
+            50% { background-color: #bbdefb; }
+            100% { background-color: #e3f2fd; }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <i class="fas fa-code"></i> WebDevShop
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Főoldal</a></li>
+                <li><a href="#products">Webshopok</a></li>
+                <li><a href="about.html">Rólunk</a></li>
+                <li><a href="contact.html">Kapcsolat</a></li>
+                <li><a href="admin.html" target="_blank" style="color: #dc3545; font-weight: bold; display: none;" id="adminPanelLink">Admin Panel</a></li>
+            </ul>
+            <div class="user-actions">
+                <button class="btn btn-secondary" onclick="openModal('loginModal')">Bejelentkezés</button>
+                <button class="btn btn-primary" onclick="openModal('registerModal')">Regisztráció</button>
+                <button class="btn btn-primary" onclick="toggleDashboard()" id="dashboardBtn" style="display: none;">Dashboard</button>
+                <button class="btn btn-primary" onclick="logout()" id="logoutBtn" style="display: none;">Kijelentkezés</button>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+        <!-- Mobile Navigation -->
+        <div class="mobile-nav" id="mobileNav">
+            <ul class="mobile-nav-links">
+                <li><a href="#home" onclick="closeMobileMenu()">Főoldal</a></li>
+                <li><a href="#products" onclick="closeMobileMenu()">Webshopok</a></li>
+                <li><a href="about.html" onclick="closeMobileMenu()">Rólunk</a></li>
+                <li><a href="contact.html" onclick="closeMobileMenu()">Kapcsolat</a></li>
+                <li><a href="admin.html" target="_blank" style="color: #dc3545; font-weight: bold; display: none;" id="mobileAdminPanelLink" onclick="closeMobileMenu()">Admin Panel</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>Professzionális Webshop Fejlesztés</h1>
+                <p>Modern, reszponzív webshopok készítése a legújabb technológiákkal</p>
+                <button class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;" onclick="document.getElementById('products').scrollIntoView()">
+                    Webshopok Megtekintése
+                </button>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products-section" id="products">
+            <div class="container">
+                <h2 class="section-title">Webshop Csomagjaink</h2>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h3 class="product-title">Alap Webshop</h3>
+                        <p class="product-description">Egyszerű, funkcionális webshop kezdő vállalkozásoknak</p>
+                        <div class="product-price">299,000 Ft</div>
+                        <ul class="product-features">
+                            <li>Reszponzív design</li>
+                            <li>Termék katalógus</li>
+                            <li>Kosár funkció</li>
+                            <li>Fizetési rendszer</li>
+                            <li>Alap admin felület</li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="openOrderModal('Alap Webshop', 299000)">Rendelés</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3 class="product-title">Prémium Webshop</h3>
+                        <p class="product-description">Fejlett funkciókkal ellátott webshop növekvő vállalkozásoknak</p>
+                        <div class="product-price">599,000 Ft</div>
+                        <ul class="product-features">
+                            <li>Minden az Alap csomagból</li>
+                            <li>Készletkezelés</li>
+                            <li>Rendelés követés</li>
+                            <li>Email marketing</li>
+                            <li>Statisztikák</li>
+                            <li>SEO optimalizálás</li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="openOrderModal('Prémium Webshop', 599000)">Rendelés</button>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3 class="product-title">Enterprise Webshop</h3>
+                        <p class="product-description">Teljes körű megoldás nagyvállalatoknak</p>
+                        <div class="product-price">1,299,000 Ft</div>
+                        <ul class="product-features">
+                            <li>Minden a Prémium csomagból</li>
+                            <li>Multi-vendor rendszer</li>
+                            <li>API integrációk</li>
+                            <li>Egyedi fejlesztések</li>
+                            <li>24/7 támogatás</li>
+                            <li>Teljesítmény optimalizálás</li>
+                            <li>Biztonsági audit</li>
+                        </ul>
+                        <button class="btn btn-primary" onclick="openOrderModal('Enterprise Webshop', 1299000)">Rendelés</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Templates Section -->
+        <section class="templates-section" id="templates">
+            <div class="container">
+                <h2 class="section-title">Webshop Template-ek</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 2rem; font-size: 1.1rem;">
+                    Válasszon a professzionális template-ek közül, amelyek minden csomaghoz elérhetők
+                </p>
+                <div class="templates-grid">
+                    <!-- Template 1: Modern Business -->
+                    <div class="template-card">
+                        <div class="template-preview" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="template-info">
+                            <h3 class="template-title">Modern Business</h3>
+                            <p class="template-description">Tiszta, professzionális design üzleti webshopokhoz. Ideális B2B és vállalati ügyfelek számára.</p>
+                            <ul class="template-features">
+                                <li>Minimalista design</li>
+                                <li>Professzionális színpaletta</li>
+                                <li>Részletes termékleírások</li>
+                                <li>Ügyfél portál</li>
+                            </ul>
+                            <div class="template-packages">
+                                <span class="package-badge basic">Alap</span>
+                                <span class="package-badge premium">Prémium</span>
+                                <span class="package-badge enterprise">Enterprise</span>
+                            </div>
+                            <div class="template-actions">
+                                <button class="btn btn-primary btn-small" onclick="openOrderModal('Modern Business Template', 0)">Rendelés</button>
+                                <button class="btn btn-secondary btn-small" onclick="previewTemplate('modern-business')">Előnézet</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Template 2: Fashion Store -->
+                    <div class="template-card">
+                        <div class="template-preview" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <div class="template-info">
+                            <h3 class="template-title">Fashion Store</h3>
+                            <p class="template-description">Divatos, trendi design divat és ékszer webshopokhoz. Nagy képgalériák és színes kategóriák.</p>
+                            <ul class="template-features">
+                                <li>Nagy képgalériák</li>
+                                <li>Színes kategóriák</li>
+                                <li>Méret táblázatok</li>
+                                <li>Wishlist funkció</li>
+                            </ul>
+                            <div class="template-packages">
+                                <span class="package-badge basic">Alap</span>
+                                <span class="package-badge premium">Prémium</span>
+                                <span class="package-badge enterprise">Enterprise</span>
+                            </div>
+                            <div class="template-actions">
+                                <button class="btn btn-primary btn-small" onclick="openOrderModal('Fashion Store Template', 0)">Rendelés</button>
+                                <button class="btn btn-secondary btn-small" onclick="previewTemplate('fashion-store')">Előnézet</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Template 3: Electronics Hub -->
+                    <div class="template-card">
+                        <div class="template-preview" style="background: linear-gradient(135deg, #4ecdc4, #44a08d);">
+                            <i class="fas fa-laptop"></i>
+                        </div>
+                        <div class="template-info">
+                            <h3 class="template-title">Electronics Hub</h3>
+                            <p class="template-description">Technológiai termékekhez optimalizált design. Részletes specifikációk és összehasonlítási táblázatok.</p>
+                            <ul class="template-features">
+                                <li>Specifikáció táblázatok</li>
+                                <li>Termék összehasonlítás</li>
+                                <li>Technikai adatok</li>
+                                <li>Garancia információk</li>
+                            </ul>
+                            <div class="template-packages">
+                                <span class="package-badge basic">Alap</span>
+                                <span class="package-badge premium">Prémium</span>
+                                <span class="package-badge enterprise">Enterprise</span>
+                            </div>
+                            <div class="template-actions">
+                                <button class="btn btn-primary btn-small" onclick="openOrderModal('Electronics Hub Template', 0)">Rendelés</button>
+                                <button class="btn btn-secondary btn-small" onclick="previewTemplate('electronics-hub')">Előnézet</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Template 4: Food & Restaurant -->
+                    <div class="template-card">
+                        <div class="template-preview" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="template-info">
+                            <h3 class="template-title">Food & Restaurant</h3>
+                            <p class="template-description">Étel és ital webshopokhoz készült template. Menü kategóriák és étel leírások.</p>
+                            <ul class="template-features">
+                                <li>Menü kategóriák</li>
+                                <li>Étel leírások</li>
+                                <li>Allergén információk</li>
+                                <li>Kiszerelés opciók</li>
+                            </ul>
+                            <div class="template-packages">
+                                <span class="package-badge basic">Alap</span>
+                                <span class="package-badge premium">Prémium</span>
+                                <span class="package-badge enterprise">Enterprise</span>
+                            </div>
+                            <div class="template-actions">
+                                <button class="btn btn-primary btn-small" onclick="openOrderModal('Food & Restaurant Template', 0)">Rendelés</button>
+                                <button class="btn btn-secondary btn-small" onclick="previewTemplate('food-restaurant')">Előnézet</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Template 5: Health & Beauty -->
+                    <div class="template-card">
+                        <div class="template-preview" style="background: linear-gradient(135deg, #a8edea, #fed6e3);">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <div class="template-info">
+                            <h3 class="template-title">Health & Beauty</h3>
+                            <p class="template-description">Egészség és szépségápolási termékekhez. Természetes színek és megbízható megjelenés.</p>
+                            <ul class="template-features">
+                                <li>Természetes színek</li>
+                                <li>Összetétel információk</li>
+                                <li>Használati útmutatók</li>
+                                <li>Kozmetikai tanácsadás</li>
+                            </ul>
+                            <div class="template-packages">
+                                <span class="package-badge basic">Alap</span>
+                                <span class="package-badge premium">Prémium</span>
+                                <span class="package-badge enterprise">Enterprise</span>
+                            </div>
+                            <div class="template-actions">
+                                <button class="btn btn-primary btn-small" onclick="openOrderModal('Health & Beauty Template', 0)">Rendelés</button>
+                                <button class="btn btn-secondary btn-small" onclick="previewTemplate('health-beauty')">Előnézet</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Template 6: Sports & Fitness -->
+                    <div class="template-card">
+                        <div class="template-preview" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <div class="template-info">
+                            <h3 class="template-title">Sports & Fitness</h3>
+                            <p class="template-description">Sport és fitness termékekhez. Dinamikus design és teljesítmény adatok.</p>
+                            <ul class="template-features">
+                                <li>Dinamikus design</li>
+                                <li>Teljesítmény adatok</li>
+                                <li>Sport kategóriák</li>
+                                <li>Edzési tippek</li>
+                            </ul>
+                            <div class="template-packages">
+                                <span class="package-badge basic">Alap</span>
+                                <span class="package-badge premium">Prémium</span>
+                                <span class="package-badge enterprise">Enterprise</span>
+                            </div>
+                            <div class="template-actions">
+                                <button class="btn btn-primary btn-small" onclick="openOrderModal('Sports & Fitness Template', 0)">Rendelés</button>
+                                <button class="btn btn-secondary btn-small" onclick="previewTemplate('sports-fitness')">Előnézet</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section class="dashboard" id="dashboard">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2 class="dashboard-title">Felhasználói Dashboard</h2>
+                    <div id="userInfo"></div>
+                </div>
+
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" onclick="switchTab('orders')">Rendeléseim</button>
+                    <button class="tab-btn" onclick="switchTab('invoices')">Számláim</button>
+                    <button class="tab-btn" onclick="switchTab('profile')">Profil</button>
+                </div>
+
+                <!-- Orders Tab -->
+                <div class="tab-content active" id="ordersTab">
+                    <h3>Rendeléseim</h3>
+                    <div id="ordersList"></div>
+                </div>
+
+                <!-- Invoices Tab -->
+                <div class="tab-content" id="invoicesTab">
+                    <h3>Számláim</h3>
+                    <div id="invoicesList"></div>
+                </div>
+
+                <!-- Profile Tab -->
+                <div class="tab-content" id="profileTab">
+                    <h3>Profil Beállítások</h3>
+                    <div class="form-group">
+                        <label>Név:</label>
+                        <input type="text" id="profileName" placeholder="Teljes név">
+                    </div>
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" id="profileEmail" placeholder="Email cím">
+                    </div>
+                    <div class="form-group">
+                        <label>Új jelszó:</label>
+                        <input type="password" id="newPassword" placeholder="Új jelszó">
+                    </div>
+                    <div class="form-group">
+                        <label>Jelszó megerősítése:</label>
+                        <input type="password" id="confirmPassword" placeholder="Jelszó megerősítése">
+                    </div>
+                    <button class="btn btn-primary" onclick="updateProfile()">Profil Frissítése</button>
+                    <button class="btn btn-danger" onclick="deleteAccount()" style="margin-left: 1rem;">Fiók Törlése</button>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Chat Toggle Button -->
+    <button class="chat-toggle" onclick="toggleChat()">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- Chat Container -->
+    <div class="chat-container" id="chatContainer">
+        <div class="chat-header">
+            <h4><i class="fas fa-headset"></i> Ügyfélszolgálat</h4>
+            <div style="display: flex; gap: 0.5rem;">
+                <button onclick="loadChatMessages()" style="background: none; border: none; color: white; font-size: 1rem; cursor: pointer; padding: 0.3rem;" title="Frissítés">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+                <button onclick="toggleChat()" style="background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message admin">
+                <strong>Ügyfélszolgálat:</strong> Üdvözöljük! Miben segíthetünk?
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Írja be üzenetét..." onkeypress="handleChatKeyPress(event)">
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Bejelentkezés</h2>
+            <form onsubmit="login(event)">
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Jelszó:</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Bejelentkezés</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                Nincs fiókja? <a href="#" onclick="closeModal('loginModal'); openModal('registerModal')">Regisztráljon itt!</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Regisztráció</h2>
+            <form onsubmit="register(event)">
+                <div class="form-group">
+                    <label>Teljes név:</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Jelszó:</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label>Jelszó megerősítése:</label>
+                    <input type="password" id="registerConfirmPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Regisztráció</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                Már van fiókja? <a href="#" onclick="closeModal('registerModal'); openModal('loginModal')">Jelentkezzen be!</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('orderModal')">&times;</span>
+            <h2>Webshop Rendelés</h2>
+            <div class="order-summary" style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                <h3 id="orderProductName">Termék neve</h3>
+                <p id="orderProductPrice" style="font-size: 1.2rem; font-weight: bold; color: #667eea;">Ár</p>
+            </div>
+            <form onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label>Email cím: <span style="color: red;">*</span></label>
+                    <input type="email" id="orderEmail" required placeholder="pelda@email.hu">
+                </div>
+                <div class="form-group">
+                    <label>Telefonszám: <span style="color: red;">*</span></label>
+                    <input type="tel" id="orderPhone" required placeholder="+36 20 123 4567">
+                </div>
+                <div class="form-group">
+                    <label>Teljes név: <span style="color: red;">*</span></label>
+                    <input type="text" id="orderName" required placeholder="Teljes név">
+                </div>
+                <div class="form-group">
+                    <label>Milyen weboldalt szeretne? <span style="color: red;">*</span></label>
+                    <textarea id="orderDescription" required placeholder="Írja le részletesen, hogy milyen weboldalt szeretne: milyen termékeket szeretne eladni, milyen funkciókra van szüksége, milyen stílust preferál, stb." rows="4" style="width: 100%; padding: 0.8rem; border: 2px solid #e9ecef; border-radius: 5px; font-size: 1rem; transition: border-color 0.3s; resize: vertical;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Egyéb megjegyzések:</label>
+                    <textarea id="orderNotes" placeholder="Egyéb kérések, megjegyzések..." rows="3" style="width: 100%; padding: 0.8rem; border: 2px solid #e9ecef; border-radius: 5px; font-size: 1rem; transition: border-color 0.3s; resize: vertical;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="orderTerms" required style="margin-right: 0.5rem;">
+                        Elfogadom a <a href="#" style="color: #667eea;">felhasználási feltételeket</a> és az <a href="#" style="color: #667eea;">adatvédelmi szabályzatot</a>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                    <i class="fas fa-shopping-cart"></i> Rendelés Leadása
+                </button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem; color: #666; font-size: 0.9rem;">
+                <i class="fas fa-info-circle"></i> A rendelés leadása után 24 órán belül felvesszük Önnel a kapcsolatot.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let cart = [];
+        let users = [];
+        let orders = [];
+        let pageViews = 0;
+        let chatMessages = [];
+        let chatSessions = [];
+        let currentChatSession = null;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            incrementPageViews();
+            updateStats();
+            checkLoginStatus();
+            initializeMobileFeatures();
+            
+            // Auto-refresh chat messages every 5 seconds
+            setInterval(() => {
+                if (currentUser) {
+                    loadData(); // Reload data from localStorage
+                    loadChatMessages(); // Refresh chat messages
+                }
+            }, 5000);
+        });
+
+        // Mobile-specific initialization
+        function initializeMobileFeatures() {
+            // Add touch event listeners for better mobile interaction
+            const touchElements = document.querySelectorAll('.btn, .product-card, .template-card');
+            
+            touchElements.forEach(element => {
+                element.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.98)';
+                });
+                
+                element.addEventListener('touchend', function() {
+                    this.style.transform = '';
+                });
+            });
+
+            // Prevent zoom on input focus (iOS)
+            const inputs = document.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    if (window.innerWidth <= 768) {
+                        const viewport = document.querySelector('meta[name="viewport"]');
+                        if (viewport) {
+                            viewport.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');
+                        }
+                    }
+                });
+                
+                input.addEventListener('blur', function() {
+                    if (window.innerWidth <= 768) {
+                        const viewport = document.querySelector('meta[name="viewport"]');
+                        if (viewport) {
+                            viewport.setAttribute('content', 'width=device-width, initial-scale=1.0');
+                        }
+                    }
+                });
+            });
+
+            // Handle orientation change
+            window.addEventListener('orientationchange', function() {
+                setTimeout(() => {
+                    // Recalculate chat container height
+                    const chatContainer = document.getElementById('chatContainer');
+                    if (chatContainer && chatContainer.style.display !== 'none') {
+                        chatContainer.style.height = window.innerHeight * 0.8 + 'px';
+                    }
+                }, 100);
+            });
+
+            // Improve scroll performance
+            let ticking = false;
+            function updateScrollPosition() {
+                // Add any scroll-based animations or updates here
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', function() {
+                if (!ticking) {
+                    requestAnimationFrame(updateScrollPosition);
+                    ticking = true;
+                }
+            });
+        }
+
+        // Data management
+        function loadData() {
+            const savedUsers = localStorage.getItem('webshopUsers');
+            const savedOrders = localStorage.getItem('webshopOrders');
+            const savedPageViews = localStorage.getItem('webshopPageViews');
+            const savedChatMessages = localStorage.getItem('webshopChatMessages');
+            const savedChatSessions = localStorage.getItem('webshopChatSessions');
+
+            if (savedUsers) users = JSON.parse(savedUsers);
+            if (savedOrders) orders = JSON.parse(savedOrders);
+            if (savedPageViews) pageViews = parseInt(savedPageViews);
+            if (savedChatMessages) chatMessages = JSON.parse(savedChatMessages);
+            if (savedChatSessions) chatSessions = JSON.parse(savedChatSessions);
+
+            // Create default admin user if none exists
+            if (users.length === 0) {
+                const adminUser = {
+                    id: 1,
+                    name: 'Admin',
+                    email: 'admin@webdevshop.hu',
+                    password: 'admin123',
+                    isAdmin: true,
+                    registrationDate: new Date().toISOString()
+                };
+                users.push(adminUser);
+                saveData();
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('webshopUsers', JSON.stringify(users));
+            localStorage.setItem('webshopOrders', JSON.stringify(orders));
+            localStorage.setItem('webshopPageViews', pageViews.toString());
+            localStorage.setItem('webshopChatMessages', JSON.stringify(chatMessages));
+            localStorage.setItem('webshopChatSessions', JSON.stringify(chatSessions));
+        }
+
+        function incrementPageViews() {
+            pageViews++;
+            saveData();
+        }
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Authentication
+        function register(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert('A jelszavak nem egyeznek!');
+                return;
+            }
+
+            if (users.find(user => user.email === email)) {
+                alert('Ez az email cím már regisztrálva van!');
+                return;
+            }
+
+            const newUser = {
+                id: users.length + 1,
+                name: name,
+                email: email,
+                password: password,
+                isAdmin: false,
+                registrationDate: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            saveData();
+            
+            alert('Sikeres regisztráció! Most már bejelentkezhet.');
+            closeModal('registerModal');
+        }
+
+        function login(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                saveData();
+                
+                updateUI();
+                closeModal('loginModal');
+                alert('Sikeres bejelentkezés!');
+            } else {
+                alert('Hibás email vagy jelszó!');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            updateUI();
+            alert('Sikeres kijelentkezés!');
+        }
+
+        function checkLoginStatus() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUI();
+            }
+        }
+
+        // Mobile Menu Functions
+        function toggleMobileMenu() {
+            const mobileNav = document.getElementById('mobileNav');
+            const toggleBtn = document.querySelector('.mobile-menu-toggle i');
+            
+            if (mobileNav.classList.contains('active')) {
+                mobileNav.classList.remove('active');
+                toggleBtn.className = 'fas fa-bars';
+            } else {
+                mobileNav.classList.add('active');
+                toggleBtn.className = 'fas fa-times';
+            }
+        }
+
+        function closeMobileMenu() {
+            const mobileNav = document.getElementById('mobileNav');
+            const toggleBtn = document.querySelector('.mobile-menu-toggle i');
+            
+            mobileNav.classList.remove('active');
+            toggleBtn.className = 'fas fa-bars';
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const mobileNav = document.getElementById('mobileNav');
+            const toggleBtn = document.querySelector('.mobile-menu-toggle');
+            
+            if (!mobileNav.contains(event.target) && !toggleBtn.contains(event.target)) {
+                closeMobileMenu();
+            }
+        });
+
+        // UI Updates
+        function updateUI() {
+            const loginBtn = document.querySelector('.user-actions .btn-secondary');
+            const registerBtn = document.querySelector('.user-actions .btn-primary');
+            const dashboardBtn = document.getElementById('dashboardBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const adminPanelLink = document.getElementById('adminPanelLink');
+            const mobileAdminPanelLink = document.getElementById('mobileAdminPanelLink');
+
+            if (currentUser) {
+                loginBtn.style.display = 'none';
+                registerBtn.style.display = 'none';
+                dashboardBtn.style.display = 'inline-block';
+                logoutBtn.style.display = 'inline-block';
+                
+                // Show admin panel link only for admin users
+                if (currentUser.isAdmin) {
+                    adminPanelLink.style.display = 'inline-block';
+                    mobileAdminPanelLink.style.display = 'block';
+                } else {
+                    adminPanelLink.style.display = 'none';
+                    mobileAdminPanelLink.style.display = 'none';
+                }
+                
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            } else {
+                loginBtn.style.display = 'inline-block';
+                registerBtn.style.display = 'inline-block';
+                dashboardBtn.style.display = 'none';
+                logoutBtn.style.display = 'none';
+                adminPanelLink.style.display = 'none';
+                mobileAdminPanelLink.style.display = 'none';
+                localStorage.removeItem('currentUser');
+            }
+        }
+
+        // Dashboard functions
+        function toggleDashboard() {
+            const dashboard = document.getElementById('dashboard');
+            if (dashboard.style.display === 'none' || dashboard.style.display === '') {
+                dashboard.style.display = 'block';
+                loadDashboardData();
+            } else {
+                dashboard.style.display = 'none';
+            }
+        }
+
+        function loadDashboardData() {
+            if (!currentUser) return;
+
+            // Load user info
+            document.getElementById('userInfo').innerHTML = `
+                <div>
+                    <strong>${currentUser.name}</strong><br>
+                    <small>${currentUser.email}</small>
+                </div>
+            `;
+
+            // Load orders
+            const userOrders = orders.filter(order => order.userId === currentUser.id);
+            displayOrders(userOrders, 'ordersList');
+
+            // Load invoices
+            displayInvoices(userOrders, 'invoicesList');
+
+            // Load profile data
+            document.getElementById('profileName').value = currentUser.name;
+            document.getElementById('profileEmail').value = currentUser.email;
+
+        }
+
+        function displayOrders(ordersList, containerId) {
+            const container = document.getElementById(containerId);
+            if (ordersList.length === 0) {
+                container.innerHTML = '<p>Még nincsenek rendelései.</p>';
+                return;
+            }
+
+            container.innerHTML = ordersList.map(order => `
+                <div class="order-item">
+                    <div class="order-header">
+                        <span class="order-id">Rendelés #${order.id}</span>
+                        <span class="order-total">${(order.price || order.total || 0).toLocaleString()} Ft</span>
+                    </div>
+                    <div class="order-date">${new Date(order.date).toLocaleDateString('hu-HU')}</div>
+                    <div><strong>Termék:</strong> ${order.productName || (order.items ? order.items.map(item => item.name).join(', ') : 'N/A')}</div>
+                    ${order.description ? `<div><strong>Leírás:</strong> ${order.description.substring(0, 100)}${order.description.length > 100 ? '...' : ''}</div>` : ''}
+                    <div><strong>Státusz:</strong> <span style="color: ${order.status === 'completed' ? 'green' : order.status === 'pending' ? 'orange' : 'blue'}">${getStatusText(order.status)}</span></div>
+                    ${order.customerPhone ? `<div><strong>Telefon:</strong> ${order.customerPhone}</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function getStatusText(status) {
+            const statusMap = {
+                'pending': 'Függőben',
+                'processing': 'Feldolgozás alatt',
+                'completed': 'Teljesítve',
+                'cancelled': 'Lemondva'
+            };
+            return statusMap[status] || status;
+        }
+
+        function displayInvoices(ordersList, containerId) {
+            const container = document.getElementById(containerId);
+            if (ordersList.length === 0) {
+                container.innerHTML = '<p>Még nincsenek számlái.</p>';
+                return;
+            }
+
+            container.innerHTML = ordersList.map(order => `
+                <div class="order-item">
+                    <div class="order-header">
+                        <span class="order-id">Számla #${order.id}</span>
+                        <span class="order-total">${order.total.toLocaleString()} Ft</span>
+                    </div>
+                    <div class="order-date">${new Date(order.date).toLocaleDateString('hu-HU')}</div>
+                    <div>Termékek: ${order.items.map(item => item.name).join(', ')}</div>
+                    <button class="btn btn-primary btn-small" onclick="downloadInvoice(${order.id})">Számla Letöltése</button>
+                </div>
+            `).join('');
+        }
+
+        // Tab switching
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+        function switchAdminTab(tabName) {
+            // Hide all admin tab contents
+            document.querySelectorAll('#adminTab .tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all admin tab buttons
+            document.querySelectorAll('#adminTab .tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + 'AdminTab').classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+
+
+        // Order functions
+        function openOrderModal(productName, price) {
+            document.getElementById('orderProductName').textContent = productName;
+            document.getElementById('orderProductPrice').textContent = price.toLocaleString() + ' Ft';
+            
+            // Pre-fill with current user data if logged in
+            if (currentUser) {
+                document.getElementById('orderEmail').value = currentUser.email;
+                document.getElementById('orderName').value = currentUser.name;
+            }
+            
+            openModal('orderModal');
+        }
+
+        function submitOrder(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('orderEmail').value;
+            const phone = document.getElementById('orderPhone').value;
+            const name = document.getElementById('orderName').value;
+            const description = document.getElementById('orderDescription').value;
+            const notes = document.getElementById('orderNotes').value;
+            const productName = document.getElementById('orderProductName').textContent;
+            const price = parseInt(document.getElementById('orderProductPrice').textContent.replace(/[^\d]/g, ''));
+            
+            // Create order with customer details
+            const newOrder = {
+                id: orders.length + 1,
+                customerEmail: email,
+                customerPhone: phone,
+                customerName: name,
+                productName: productName,
+                price: price,
+                description: description,
+                notes: notes,
+                date: new Date().toISOString(),
+                status: 'pending',
+                userId: currentUser ? currentUser.id : null
+            };
+            
+            orders.push(newOrder);
+            saveData();
+            
+            closeModal('orderModal');
+            
+            // Show success message
+            alert(`Köszönjük rendelését!\n\nRendelés száma: #${newOrder.id}\n\n24 órán belül felvesszük Önnel a kapcsolatot a ${email} email címen és a ${phone} telefonszámon.\n\nRendelés részletei:\n- Termék: ${productName}\n- Ár: ${price.toLocaleString()} Ft\n- Leírás: ${description.substring(0, 100)}${description.length > 100 ? '...' : ''}`);
+            
+            // Clear form
+            document.getElementById('orderEmail').value = '';
+            document.getElementById('orderPhone').value = '';
+            document.getElementById('orderName').value = '';
+            document.getElementById('orderDescription').value = '';
+            document.getElementById('orderNotes').value = '';
+            document.getElementById('orderTerms').checked = false;
+        }
+
+
+        // Profile functions
+        function updateProfile() {
+            const name = document.getElementById('profileName').value;
+            const email = document.getElementById('profileEmail').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (newPassword && newPassword !== confirmPassword) {
+                alert('A jelszavak nem egyeznek!');
+                return;
+            }
+
+            const user = users.find(u => u.id === currentUser.id);
+            if (user) {
+                user.name = name;
+                user.email = email;
+                if (newPassword) {
+                    user.password = newPassword;
+                }
+                currentUser = user;
+                saveData();
+                alert('Profil sikeresen frissítve!');
+            }
+        }
+
+        function deleteAccount() {
+            if (confirm('Biztosan töröli a fiókját? Ez a művelet nem vonható vissza!')) {
+                users = users.filter(u => u.id !== currentUser.id);
+                orders = orders.filter(o => o.userId !== currentUser.id);
+                saveData();
+                logout();
+                alert('Fiók sikeresen törölve!');
+            }
+        }
+
+        function downloadInvoice(orderId) {
+            const order = orders.find(o => o.id === orderId);
+            if (order) {
+                const invoiceContent = `
+                    SZÁMLA
+                    
+                    Rendelés száma: #${order.id}
+                    Dátum: ${new Date(order.date).toLocaleDateString('hu-HU')}
+                    
+                    Vásárló: ${currentUser.name}
+                    Email: ${currentUser.email}
+                    
+                    Termékek:
+                    ${order.items.map(item => `- ${item.name}: ${item.price.toLocaleString()} Ft`).join('\n')}
+                    
+                    Összesen: ${order.total.toLocaleString()} Ft
+                `;
+                
+                const blob = new Blob([invoiceContent], { type: 'text/plain' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `szamla_${orderId}.txt`;
+                a.click();
+                window.URL.revokeObjectURL(url);
+            }
+        }
+
+        // Chat functions
+        function toggleChat() {
+            const chatContainer = document.getElementById('chatContainer');
+            if (chatContainer.style.display === 'none' || chatContainer.style.display === '') {
+                chatContainer.style.display = 'flex';
+                loadChatMessages();
+            } else {
+                chatContainer.style.display = 'none';
+            }
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        
+        // Enhanced chat system for users
+        function createChatSession() {
+            if (!currentUser) return null;
+            
+            // Check if user already has an active chat session
+            let session = chatSessions.find(s => s.userId === currentUser.id && s.status !== 'completed');
+            
+            if (!session) {
+                session = {
+                    id: chatSessions.length + 1,
+                    userId: currentUser.id,
+                    status: 'pending',
+                    messages: [],
+                    createdAt: new Date().toISOString(),
+                    lastActivity: new Date().toISOString()
+                };
+                chatSessions.push(session);
+            }
+            
+            return session;
+        }
+        
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message) {
+                let session = createChatSession();
+                if (!session) {
+                    alert('Kérjük, jelentkezzen be a chat használatához!');
+                    return;
+                }
+                
+                const userMessage = {
+                    sender: 'user',
+                    text: message,
+                    timestamp: new Date().toISOString()
+                };
+                
+                session.messages.push(userMessage);
+                session.lastActivity = new Date().toISOString();
+                saveData();
+                
+                input.value = '';
+                loadChatMessages();
+                
+                // Simulate admin response after a delay
+                setTimeout(() => {
+                    const adminResponse = {
+                        sender: 'admin',
+                        text: 'Köszönjük üzenetét! Hamarosan válaszolunk.',
+                        timestamp: new Date().toISOString()
+                    };
+                    session.messages.push(adminResponse);
+                    session.lastActivity = new Date().toISOString();
+                    saveData();
+                    loadChatMessages();
+                }, 2000);
+            }
+        }
+        
+        function loadChatMessages() {
+            if (!currentUser) return;
+            
+            const session = chatSessions.find(s => s.userId === currentUser.id);
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            if (!session || session.messages.length === 0) {
+                messagesContainer.innerHTML = `
+                    <div class="message admin">
+                        <strong>Ügyfélszolgálat:</strong> Üdvözöljük! Miben segíthetünk?
+                    </div>
+                `;
+                return;
+            }
+            
+            // Check for new admin messages
+            const lastMessage = session.messages[session.messages.length - 1];
+            const hasNewAdminMessage = lastMessage && lastMessage.sender === 'admin' && 
+                new Date(lastMessage.timestamp) > new Date(Date.now() - 10000); // Last 10 seconds
+            
+            messagesContainer.innerHTML = session.messages.map((msg, index) => {
+                const timestamp = new Date(msg.timestamp).toLocaleString('hu-HU');
+                const isNewMessage = index === session.messages.length - 1 && hasNewAdminMessage;
+                
+                return `
+                    <div class="message ${msg.sender}" ${isNewMessage ? 'style="animation: newMessage 2s ease-in-out;"' : ''}>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem;">
+                            <strong>${msg.sender === 'user' ? currentUser.name : 'Ügyfélszolgálat'}</strong>
+                            <small style="opacity: 0.7; font-size: 0.8rem;">${timestamp}</small>
+                        </div>
+                        <div>${msg.text}</div>
+                        ${isNewMessage ? '<div style="color: #28a745; font-size: 0.8rem; margin-top: 0.3rem;"><i class="fas fa-circle" style="font-size: 0.5rem;"></i> Új üzenet</div>' : ''}
+                    </div>
+                `;
+            }).join('');
+            
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            // Show notification for new admin messages
+            if (hasNewAdminMessage) {
+                showChatNotification('Új üzenet érkezett az ügyfélszolgálattól!');
+            }
+        }
+
+        function showChatNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 1rem;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                z-index: 2000;
+                animation: slideInRight 0.3s ease-out;
+                max-width: 300px;
+            `;
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-bell"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease-in';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Template preview function
+        function previewTemplate(templateId) {
+            const templatePages = {
+                'modern-business': 'template-modern-business.html',
+                'fashion-store': 'template-fashion-store.html',
+                'electronics-hub': 'template-electronics-hub.html',
+                'food-restaurant': 'template-food-restaurant.html',
+                'health-beauty': 'template-health-beauty.html',
+                'sports-fitness': 'template-sports-fitness.html'
+            };
+
+            const templatePage = templatePages[templateId];
+            if (templatePage) {
+                window.open(templatePage, '_blank');
+            }
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
